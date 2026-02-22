@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="scoreboard" id="scoreboard">
+        <div class="title">
+            ROCK<br>PAPER<br>SCISSORS
+        </div>
+        <div class="scores-container">
+            <div class="score-box">
+                <p>COMPUTER<br>SCORE</p>
+                <h1 id="computer-score">0</h1>
+            </div>
+            <div class="score-box">
+                <p>YOUR<br>SCORE</p>
+                <h1 id="user-score">0</h1>
+            </div>
+        </div>
+    </div>
+
+    <div class="game-container" id="game-screen">
+        <div class="triangle-bg">
+            <div class="line line-1"></div>
+            <div class="line line-2"></div>
+            <div class="line line-3"></div>
+        </div>
+        
+        <div class="icon-circle rock-container" onclick="playGame('rock')">
+            <div class="icon-border rock-border">
+                <div class="icon-white">
+                    <img src="https://img.icons8.com/ios-filled/50/000000/rock.png" alt="rock">
+                </div>
+            </div>
+        </div>
+
+        <div class="icon-circle scissors-container" onclick="playGame('scissors')">
+            <div class="icon-border scissors-border">
+                <div class="icon-white">
+                    <img src="https://img.icons8.com/ios-filled/50/000000/cut.png" alt="scissors">
+                </div>
+            </div>
+        </div>
+
+        <div class="icon-circle paper-container" onclick="playGame('paper')">
+            <div class="icon-border paper-border">
+                <div class="icon-white">
+                    <img src="https://img.icons8.com/ios-filled/50/000000/paper.png" alt="paper">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="result-container" id="result-screen">
+        <div class="pick-side">
+            <h3>YOU PICKED</h3>
+            <div class="picked-circle" id="user-pick">
+                </div>
+        </div>
+
+        <div class="result-text">
+            <h1 id="win-text">YOU WIN</h1>
+            <h3 id="against-text">AGAINST PC</h3>
+            <button class="play-again-btn" onclick="playAgain()">PLAY AGAIN</button>
+        </div>
+
+        <div class="pick-side">
+            <h3>PC PICKED</h3>
+            <div class="picked-circle" id="pc-pick">
+                </div>
+        </div>
+    </div>
+
+    <div class="hurray-container" id="hurray-screen">
+        
+        <div class="trophy-container">
+            <div class="star s1"></div>
+            <div class="star s2"></div>
+            <div class="star s3"></div>
+            <div class="trophy">
+                <div class="cup-body"></div>
+                <div class="cup-handle left"></div>
+                <div class="cup-handle right"></div>
+                <div class="cup-base"></div>
+            </div>
+        </div>
+
+        <h1>HURRAY!!</h1>
+        <h3>YOU WON THE GAME</h3>
+        <button class="play-again-btn" onclick="resetGame()">PLAY AGAIN</button>
+    </div>
+
+    <div class="bottom-controls">
+        <button class="rules-btn" onclick="toggleRules()">RULES</button>
+        <button class="next-btn" id="next-btn" onclick="showHurray()">NEXT</button>
+    </div>
+
+    <div class="rules-modal" id="rules-modal">
+        <button class="close-rules" onclick="toggleRules()">X</button>
+        <h2>Game Rules</h2>
+        <ul>
+            <li>Rock beats scissors, scissors beat paper, and paper beats rock.</li>
+            <li>Agree ahead of time whether you'll count off "rock, paper, scissors, shoot" or just "rock, paper, scissors."</li>
+            <li>Use rock, paper, scissors to settle minor decisions or simply play to pass the time</li>
+            <li>If both players lay down the same hand, each player lays down another hand</li>
+        </ul>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
